@@ -1,0 +1,1 @@
+var e={apache:`NGINX + Apache`,openlitespeed:`NGINX + OpenLiteSpeed`};function t(t){return e[t]??t}export{t};

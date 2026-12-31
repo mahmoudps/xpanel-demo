@@ -1,0 +1,1 @@
+{"activeSessions":0,"available":true,"capability":{"audit":"enabled","reauthentication":"required","secondFactor":"not_enrolled"},"execution":{"absoluteTimeoutSeconds":3600,"idleTimeoutSeconds":900,"maxInputBytes":4096,"state":"available"},"session":{"open":false}}

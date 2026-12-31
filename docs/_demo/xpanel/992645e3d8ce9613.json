@@ -1,0 +1,1 @@
+{"account":{"home":"/home/olive","slice":"xpanel-20000.slice","uid":20000,"username":"olive"},"audit":"enabled","execution":{"absoluteTimeoutSeconds":3600,"idleTimeoutSeconds":900,"maxInputBytes":4096,"state":"available"},"session":{"open":false},"shell":"disabled"}

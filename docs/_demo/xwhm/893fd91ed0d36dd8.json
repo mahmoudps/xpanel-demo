@@ -1,0 +1,1 @@
+{"client":{"address":"127.0.0.1","admitted":{"xmail":true,"xpanel":true,"xwhm":true},"listener":"xwhm"},"enforcement":"api_listener","policy":{"listeners":{"xmail":[],"xpanel":[],"xwhm":[]}},"revision":"936158ae7d9f508eb609239da7ca6684761c4e47fd31effabbbfc94f9219fff7","state":"default"}

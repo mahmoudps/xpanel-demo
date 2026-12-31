@@ -1,0 +1,1 @@
+{"observed":{"observedAt":"2026-12-31T00:43:16.145Z","state":"read"},"processes":[{"account":null,"command":"Query","db":null,"host":"localhost","id":6455,"protected":true,"protectedReason":"system_thread","threadState":"starting","timeSeconds":0,"user":"root"}]}

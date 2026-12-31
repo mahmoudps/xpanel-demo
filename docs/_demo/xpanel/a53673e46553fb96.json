@@ -1,0 +1,1 @@
+{"clientMaxBodyMb":128,"domainId":"f65b1f36-8d31-4fb1-a05b-f22c2fbd556d","domainName":"olive-bakery.example","ini":{},"previewText":"; Managed by xPanel: server php.ini values for PHP 8.3, inherited by every pool\npost_max_size = 128M\nupload_max_filesize = 128M\n","sharedWith":[],"version":"8.3"}

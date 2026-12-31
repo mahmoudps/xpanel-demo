@@ -1,0 +1,1 @@
+function e(e){return e===`active`?`ok`:e===`failed`?`bad`:e===`inactive`?`warn`:`neutral`}function t(e){return e.filter(e=>[`active`,`inactive`,`failed`].includes(e.state))}export{e as n,t};

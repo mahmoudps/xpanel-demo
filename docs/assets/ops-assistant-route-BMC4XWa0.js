@@ -1,0 +1,1 @@
+function e(e,t){return e===`xwhm`&&t?.principal.kind===`root`&&t.opsAssistant===!0?`/whm/monitoring/health/ops-assistant`:null}var t=`xPanel Ops Assistant`;export{e as n,t};

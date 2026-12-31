@@ -1,0 +1,1 @@
+{"observation":{"application":"applied","listeners":15,"matching":15},"policy":{"ciphers":"ECDHE+AESGCM:ECDHE+CHACHA20","protocols":["TLSv1.2","TLSv1.3"]},"revision":"a1b55ffb29e51760ed9cf1d80457d316aa4304979e608a8897bb8add3cf089cc","state":"default"}

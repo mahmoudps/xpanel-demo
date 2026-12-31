@@ -1,0 +1,1 @@
+import{n}from"./state-labels-DwhTiqRW.js";function t(t,e,r){let i=r?.state;return i&&i!==`active`?`PHP ${e} (${n(t,i)})`:`PHP ${e}`}function e(n,e,r){let i=[...e??[]].reverse();return(!r||i.some(n=>n.version===r)?i:[{version:r,lifecycle:null},...i]).map(e=>({value:e.version,label:t(n,e.version,e.lifecycle)}))}export{t as n,e as t};

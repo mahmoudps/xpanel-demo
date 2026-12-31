@@ -1,0 +1,1 @@
+{"capacity":120,"count":1,"kind":"traffic","observedAt":"2026-12-31T00:40:50.777Z","samples":[{"observedAt":"2026-12-31T00:40:50.777Z","rxBps":211425,"summary":"RX 211425 B/s / TX 699325 B/s","txBps":699325}]}

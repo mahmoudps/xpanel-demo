@@ -1,0 +1,1 @@
+{"context":{"account":"olive"},"domains":[{"domain":"olive-bakery.example","mailboxes":3,"zone":"olive-bakery.example"},{"domain":"olive-catering.example","mailboxes":0,"zone":null},{"domain":"shop.olive-bakery.example","mailboxes":0,"zone":"olive-bakery.example"}],"maxCheck":50}

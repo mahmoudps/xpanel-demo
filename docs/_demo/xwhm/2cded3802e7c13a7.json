@@ -1,0 +1,1 @@
+{"domain":"cedar-books.example","events":[],"logReaches":false,"steps":[{"accountId":"48889172-32a4-4418-bbce-2780a728bd0e","directory":"/wp-content/uploads","domainId":"aa4a83e0-56d8-47fc-b9b1-96315e712078","done":false,"extensions":["php","php3","php4","php5","php7","phtml","phar"],"step":"media"},{"done":false,"install":"","step":"keys"}]}

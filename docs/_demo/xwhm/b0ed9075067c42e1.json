@@ -1,0 +1,1 @@
+{"identities":[],"providers":[],"redirectUris":{"xpanel":"https://panel.example.com:2083/api/auth/oidc/callback","xwhm":"https://panel.example.com:2087/api/auth/oidc/callback"},"revision":"c50953b343a38d16a3d34d92742dc05d9c12f0f647173627136d26213239de0e","state":"default"}

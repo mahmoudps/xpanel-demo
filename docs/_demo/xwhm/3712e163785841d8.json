@@ -1,0 +1,1 @@
+{"code":"ENGINE_UNAVAILABLE","detail":"the redis log /var/log/redis/redis-server.log could not be read","details":{"reason":"host_gated"},"message":"the redis log /var/log/redis/redis-server.log could not be read","reason":"host_gated","status":409,"title":"ENGINE_UNAVAILABLE","type":"about:blank"}

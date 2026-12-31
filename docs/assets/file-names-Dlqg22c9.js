@@ -1,0 +1,1 @@
+var e=/[\u{10FF01}-\u{10FFFF}]/gu,t=new TextDecoder(`windows-1256`);function n(n){return n.replace(e,e=>{let n=e.codePointAt(0)-1113856;return n<32||n===127?` `:t.decode(Uint8Array.of(n))})}function r(e){return/[\u{10FF80}-\u{10FFFF}]/u.test(e)?`oldEncoding`:n(e)===e?null:`hiddenCharacter`}export{n,r as t};

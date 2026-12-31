@@ -1,0 +1,1 @@
+function e(e){return/^\u001b[P\]_^X]/.test(e)}export{e as t};

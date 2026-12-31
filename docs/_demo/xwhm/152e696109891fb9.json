@@ -1,0 +1,1 @@
+{"addCommand":"mkdir -p -m 700 /root/.ssh && (echo; echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIbqXJNq3UlzJ4NV4dLyqGBtF59SUxp8+WSU58oLn6EC xpanel-transfer') >> /root/.ssh/authorized_keys","fingerprint":"SHA256:ScvhBaAJQNYT9RSQMyouwvhrNhDVibGpsmcssnkPWmE","publicKey":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIbqXJNq3UlzJ4NV4dLyqGBtF59SUxp8+WSU58oLn6EC xpanel-transfer"}

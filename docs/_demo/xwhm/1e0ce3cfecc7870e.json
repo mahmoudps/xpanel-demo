@@ -1,0 +1,1 @@
+{"certain":false,"id":"b08d75d00dae8aba","now":{"first":1,"lines":[{"marked":true,"text":"<?php"},{"marked":false,"text":"// A page nobody of the publisher wrote."},{"marked":false,"text":"echo date(\"c\");"}],"of":3},"path":"wp-includes/class-wp-cache-old.php","reason":"core-unknown","way":"taken"}

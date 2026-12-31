@@ -1,0 +1,1 @@
+import{u as e}from"./Button-AWNiHA9v.js";function t(t,n){return e(n,`common.mailFolders.${t.toLowerCase()}`)??t}export{t};

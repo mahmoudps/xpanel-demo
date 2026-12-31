@@ -1,0 +1,1 @@
+var e=e=>e?.kind===`team`&&!e.roles?.includes(`administrator`);export{e as t};

@@ -1,0 +1,1 @@
+var e=[`awstats`,`webalizer`,`analog`],t={awstats:`AWStats`,webalizer:`Webalizer`,analog:`Analog`};export{e as n,t};

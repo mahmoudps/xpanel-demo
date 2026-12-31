@@ -1,0 +1,1 @@
+{"clientMaxBodyMb":128,"ini":{},"previewText":"; Managed by xPanel: server php.ini values for PHP 8.3, inherited by every pool\npost_max_size = 128M\nupload_max_filesize = 128M\n","revision":"f55250bb0104a73f4f4d4a5347f60fd347454860a5b10e14a78445df4ef8c0e3","updatedAt":null,"version":"8.3"}

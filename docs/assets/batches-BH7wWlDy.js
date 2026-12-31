@@ -1,0 +1,1 @@
+async function e(e,t,n,r=()=>!0){let i=[];for(let a=0;a<e.length;a+=t)try{let o=await n(e.slice(a,a+t));if(i.push(o),!r(o))return{replies:i,left:e.slice(a+t)}}catch(t){if(a===0)throw t;return{replies:i,left:e.slice(a),error:t}}return{replies:i,left:[]}}export{e as t};
