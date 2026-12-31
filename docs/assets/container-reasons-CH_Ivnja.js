@@ -1,1 +1,0 @@
-import{l as e,u as t}from"./Button-AWNiHA9v.js";import{n}from"./state-labels-DwhTiqRW.js";await e(`containerReasons`);function r(e){return e===`podman`?`Podman`:e===`docker`?`Docker`:e}function i(e,i,a=`podman`){if(i)return t(e,`containerReasons.${i}`,{engine:r(a)})??n(e,i)}export{i as n,r as t};

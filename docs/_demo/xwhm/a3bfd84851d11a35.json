@@ -1,0 +1,1 @@
+{"code":"ENGINE_UNAVAILABLE","detail":"تعذّرت قراءة سجل redis في ⁦/var/log/redis/redis-server.log⁩","details":{"reason":"host_gated"},"message":"تعذّرت قراءة سجل redis في ⁦/var/log/redis/redis-server.log⁩","reason":"host_gated","status":409,"title":"ENGINE_UNAVAILABLE","type":"about:blank"}

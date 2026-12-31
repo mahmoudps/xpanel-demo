@@ -1,1 +1,0 @@
-import{l as e}from"./Button-AWNiHA9v.js";await e(`xmailMail`);var t=[`INBOX`,`Sent`,`Drafts`,`Junk`,`Trash`,`Archive`];export{t};

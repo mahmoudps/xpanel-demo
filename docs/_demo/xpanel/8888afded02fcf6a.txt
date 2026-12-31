@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>CalDAVAccountDescription</key><string>team@olive-bakery.example</string>
+      <key>CalDAVHostName</key><string>olive-bakery.example</string>
+      <key>CalDAVPort</key><integer>2080</integer>
+      <key>CalDAVPrincipalURL</key><string>https://olive-bakery.example:2080/222f59e9-d298-4e76-8dcb-b911afcf2a24/</string>
+      <key>CalDAVUseSSL</key><true/>
+      <key>CalDAVUsername</key><string>team@olive-bakery.example</string>
+      <key>PayloadDisplayName</key><string>CalDAV: team@olive-bakery.example</string>
+      <key>PayloadIdentifier</key><string>xpanel.dav.c6dcc93c36b42d302c951af19cf190b6.caldav</string>
+      <key>PayloadType</key><string>com.apple.caldav.account</string>
+      <key>PayloadUUID</key><string>C919FC54-998A-9FA1-099D-EC53B1C5BA72</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+    <dict>
+      <key>CardDAVAccountDescription</key><string>team@olive-bakery.example</string>
+      <key>CardDAVHostName</key><string>olive-bakery.example</string>
+      <key>CardDAVPort</key><integer>2080</integer>
+      <key>CardDAVPrincipalURL</key><string>https://olive-bakery.example:2080/222f59e9-d298-4e76-8dcb-b911afcf2a24/</string>
+      <key>CardDAVUseSSL</key><true/>
+      <key>CardDAVUsername</key><string>team@olive-bakery.example</string>
+      <key>PayloadDisplayName</key><string>CardDAV: team@olive-bakery.example</string>
+      <key>PayloadIdentifier</key><string>xpanel.dav.c6dcc93c36b42d302c951af19cf190b6.carddav</string>
+      <key>PayloadType</key><string>com.apple.carddav.account</string>
+      <key>PayloadUUID</key><string>D9C621E5-F0CE-67BC-01B4-8E4E5063C333</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>Calendars and contacts: team@olive-bakery.example</string>
+  <key>PayloadIdentifier</key><string>xpanel.dav.c6dcc93c36b42d302c951af19cf190b6</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>C6EEA24D-A800-DADF-EAF2-B9B8AC0CF206</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>

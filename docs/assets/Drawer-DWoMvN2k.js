@@ -1,1 +1,0 @@
-import{n}from"./Dialog-Bi04J_iG.js";import{t}from"./react-vendor-BKBwetz-.js";var e=t();function r(t){return e.jsx(n,{...t,drawer:!0})}export{r as t};

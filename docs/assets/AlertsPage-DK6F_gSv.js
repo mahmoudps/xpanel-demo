@@ -1,0 +1,1 @@
+import{t}from"./AlertingWorkspace-BjZ3hI7P.js";import{n}from"./auth-context-DGF4jqFa.js";import{t as e}from"./hooks-D91xnPNA.js";import{t as r}from"./react-vendor-BKBwetz-.js";var i=r();function a(r){let{title:a,breadcrumbs:o}=e(r),{principal:s}=n();return i.jsx(t,{scope:s?.kind===`root`?`server`:`reseller`,title:a,breadcrumbs:o})}export{a as default};

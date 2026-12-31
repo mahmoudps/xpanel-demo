@@ -10,7 +10,12 @@
   const realFetch = window.fetch.bind(window)
   const index = realFetch(`${base}index.json`).then((r) => r.json())
   const query = (search) => [...new URLSearchParams(search)].map(([k, v]) => `${k}=${v}`).sort()
-  const answer = (status, body, type = 'application/json') => new Response(status === 204 ? null : body, { status, headers: { 'content-type': type } })
+  // A time window counts by its length: "the last 7 days" asked today is the recorded "last 7 days".
+  const lengths = (parts, now) => {
+    const at = (key) => parts.find((p) => p.startsWith(`${key}=`))?.slice(key.length + 1), since = Date.parse(at('since')), until = Date.parse(at('until') ?? new Date(now).toISOString())
+    return Number.isNaN(since) || Number.isNaN(until) ? parts : [...parts.filter((p) => !/^(since|until)=/.test(p)), `window=${Math.round((until - since) / 36e5)}`].sort()
+  }
+  const answer = (status, body, type = 'application/json', near = '') => new Response(status === 204 ? null : body, { status, headers: { 'content-type': type, ...(near && { 'x-demo-near': near }) } })
   // Recorded times move forward, so "5 minutes ago" stays true on any day.
   const moved = (text, recordedAt) => {
     const by = Date.now() - recordedAt, days = Math.floor(by / DAY) * DAY
@@ -21,14 +26,25 @@
       return `"${time ? iso : iso.slice(0, 10)}"`
     })
   }
-  const pick = (list, wanted) => {
+  const pick = (list, wanted, recordedAt) => {
     let best = null, score = -1
     for (const one of list) {
-      const same = one.q.filter((p) => wanted.includes(p)).length, all = one.q.length === wanted.length && same === wanted.length
+      const q = recordedAt ? lengths(one.q, recordedAt) : one.q, same = q.filter((p) => wanted.includes(p)).length, all = q.length === wanted.length && same === wanted.length
       if (all) return one
       if (same > score) [best, score] = [one, same]
     }
     return best
+  }
+  const read = async (one) => (await realFetch(`${base}${one.file}`)).json()
+  // The search of the mailbox looks through the recorded letters.
+  const searched = async (calls, lang, asked) => {
+    const mine = (path) => (calls[`GET ${path}`] ?? []).filter((c) => c.lang === lang), folder = asked.get('folder') ?? 'INBOX', words = (asked.get('q') ?? '').trim()
+    const box = await read(pick(mine('/api/webmail/inbox'), [`folder=${folder}`, 'limit=25', 'offset=0'])), messages = []
+    for (const letter of box.messages) {
+      const whole = (await read(pick(mine(`/api/webmail/inbox/${letter.uid}`), [`folder=${folder}`]))).message
+      if (`${whole.subject} ${whole.fromName} ${whole.from} ${whole.body}`.toLowerCase().includes(words.toLowerCase())) messages.push(letter)
+    }
+    return { context: { folder, mailbox: box.mailbox, query: words, uidValidity: box.uidValidity }, messages, page: { limit: messages.length, nextCursor: null, totalMatches: messages.length } }
   }
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href)
@@ -38,13 +54,24 @@
     const said = (status, reason, message) => answer(status, JSON.stringify({ error: reason, code: reason, reason, message, stateChanged: false }))
     if (url.pathname === '/api/auth/logout') { location.href = '/'; return new Promise(() => {}) }
     const { recordedAt, calls } = await index, body = typeof init.body === 'string' ? init.body : ''
+    if (method === 'GET' && url.pathname === '/api/webmail/search') return answer(200, moved(JSON.stringify(await searched(calls, lang, url.searchParams)), recordedAt))
     const list = (calls[`${method} ${url.pathname}`] ?? []).filter((c) => method === 'GET' || c.body === body)
     if (!list.length) return method === 'GET' ? said(404, 'not_in_demo', words[lang].missing) : said(403, 'demo_mode_readonly', words[lang].change)
-    const own = list.filter((c) => c.lang === lang), found = pick(own.length ? own : list, query(url.search))
+    const wanted = lengths(query(url.search), Date.now()), own = list.filter((c) => c.lang === lang), found = pick(own.length ? own : list, wanted, recordedAt), near = lengths(found.q, recordedAt).join('&') === wanted.join('&') ? '' : 'yes'
     if (!found.file) return answer(found.status, '', found.type)
     const text = await (await realFetch(`${base}${found.file}`)).text()
-    return answer(found.status, found.type.includes('json') ? moved(text, recordedAt) : text, found.type)
+    return answer(found.status, found.type.includes('json') ? moved(text, recordedAt) : text, found.type, near)
   }
+  // A download is a recorded file too, so a link to it never leaves the page.
+  const isFile = (address) => { const url = new URL(address, location.href); return url.origin === location.origin && url.pathname.startsWith('/api/') }
+  const save = async (address) => {
+    const found = await window.fetch(address); if (!found.ok) return window.alert((await found.json()).message)
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await found.blob()), download: new URL(address, location.href).pathname.split('/').pop() })
+    link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  }
+  document.addEventListener('click', (event) => { const link = event.target.closest?.('a[href]'); if (link && isFile(link.href)) { event.preventDefault(); void save(link.href) } }, true)
+  window.navigation?.addEventListener('navigate', (event) => { if (event.cancelable && isFile(event.destination.url)) { event.preventDefault(); void save(event.destination.url) } })
+  const realOpen = window.open.bind(window); window.open = (address, ...rest) => (address && isFile(address) ? (void save(address), null) : realOpen(address, ...rest))
   // The live channel stays open and silent; a terminal says that it is not part of the demo.
   window.WebSocket = class extends EventTarget {
     static CONNECTING = 0; static OPEN = 1; static CLOSING = 2; static CLOSED = 3

@@ -1,1 +1,0 @@
-{"actions":{"lifecycle":false},"engines":[{"containers":[],"engine":"podman","reason":"engine-absent","revision":null,"state":"absent","version":null},{"containers":[],"engine":"docker","reason":"engine-absent","revision":null,"state":"absent","version":null}],"observedAt":"2026-12-31T00:38:52.492Z","reason":"no-engine","scope":"host-engines","state":"unavailable"}
