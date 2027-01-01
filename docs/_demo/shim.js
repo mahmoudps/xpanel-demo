@@ -4,11 +4,26 @@
   if (location.pathname.length > 1 && location.pathname.endsWith('/')) history.replaceState(history.state, '', location.pathname.slice(0, -1) + location.search + location.hash)
   const portal = document.documentElement.dataset.surface, base = `/_demo/${portal}/`, DAY = 864e5
   const words = {
-    en: { change: 'This is the public demo: you can open everything, but nothing is saved.', missing: 'This part is not in the demo.' },
-    ar: { change: 'هذه نسخة تجريبية عامة: يمكنك فتح كل شيء، لكن لا يُحفظ أي تغيير.', missing: 'هذا الجزء غير موجود في النسخة التجريبية.' },
+    en: {
+      change: 'The public demo is read-only. Use your own panel to save changes.',
+      missing: 'This part is not in the demo.',
+      file: 'This file is unavailable in the public demo. Download it from your own panel.',
+      retry: 'The download failed. Try again.',
+    },
+    ar: {
+      change: 'النسخة التجريبية للقراءة فقط. استخدم لوحة التحكم على خادمك لحفظ التغييرات.',
+      missing: 'هذا الجزء غير موجود في النسخة التجريبية.',
+      file: 'هذا الملف غير متاح في النسخة التجريبية. يمكنك تنزيله من لوحة التحكم على خادمك.',
+      retry: 'تعذّر تنزيل الملف. حاول مرة أخرى.',
+    },
   }
   const realFetch = window.fetch.bind(window)
-  const index = realFetch(`${base}index.json`).then((r) => r.json())
+  const recording = async (file) => {
+    const response = await realFetch(`${base}${file}`)
+    if (!response.ok) throw new Error('Demo recording unavailable')
+    return response
+  }
+  const index = recording('index.json').then((r) => r.json())
   const query = (search) => [...new URLSearchParams(search)].map(([k, v]) => `${k}=${v}`).sort()
   // A time window counts by its length: "the last 7 days" asked today is the recorded "last 7 days".
   const lengths = (parts, now) => {
@@ -35,7 +50,7 @@
     }
     return best
   }
-  const read = async (one) => (await realFetch(`${base}${one.file}`)).json()
+  const read = async (one) => (await recording(one.file)).json()
   // The search of the mailbox looks through the recorded letters.
   const searched = async (calls, lang, asked) => {
     const mine = (path) => (calls[`GET ${path}`] ?? []).filter((c) => c.lang === lang), folder = asked.get('folder') ?? 'INBOX', words = (asked.get('q') ?? '').trim()
@@ -59,14 +74,25 @@
     if (!list.length) return method === 'GET' ? said(404, 'not_in_demo', words[lang].missing) : said(403, 'demo_mode_readonly', words[lang].change)
     const wanted = lengths(query(url.search), Date.now()), own = list.filter((c) => c.lang === lang), found = pick(own.length ? own : list, wanted, recordedAt), near = lengths(found.q, recordedAt).join('&') === wanted.join('&') ? '' : 'yes'
     if (!found.file) return answer(found.status, '', found.type)
-    const text = await (await realFetch(`${base}${found.file}`)).text()
+    const text = await (await recording(found.file)).text()
     return answer(found.status, found.type.includes('json') ? moved(text, recordedAt) : text, found.type, near)
   }
   // A download is a recorded file too, so a link to it never leaves the page.
   const isFile = (address) => { const url = new URL(address, location.href); return url.origin === location.origin && url.pathname.startsWith('/api/') }
   const save = async (address) => {
-    const found = await window.fetch(address); if (!found.ok) return window.alert((await found.json()).message)
-    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await found.blob()), download: new URL(address, location.href).pathname.split('/').pop() })
+    const text = words[document.documentElement.lang.startsWith('ar') ? 'ar' : 'en']
+    let file
+    try {
+      const found = await window.fetch(address)
+      if (!found.ok) {
+        const error = await found.json()
+        return window.alert(error?.code === 'not_in_demo' ? text.file : error?.message || text.retry)
+      }
+      file = await found.blob()
+    } catch {
+      return window.alert(text.retry)
+    }
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: new URL(address, location.href).pathname.split('/').pop() })
     link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
   document.addEventListener('click', (event) => { const link = event.target.closest?.('a[href]'); if (link && isFile(link.href)) { event.preventDefault(); void save(link.href) } }, true)

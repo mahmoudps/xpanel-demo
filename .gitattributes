@@ -1,0 +1,2 @@
+# Recorded downloads use content hashes. Preserve original bytes, including CSV line endings.
+docs/_demo/*/*.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
