@@ -1,1 +1,0 @@
-import{f as e}from"./CodeBlock-B39mu4fX.js";function t(t,n){return e(n,`common.mailFolders.${t.toLowerCase()}`)??t}export{t};

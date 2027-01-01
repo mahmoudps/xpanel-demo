@@ -1,1 +1,0 @@
-{"complete":true,"counts":{"events":8,"records":659,"skipped":651,"unparsed":0,"untrusted":0},"limit":20000,"lineLimitReached":false,"observedAt":"2026-12-31T09:20:52.897Z","omitted":0,"rows":[],"state":"read","window":{"since":"2026-12-30T09:20:52Z","until":"2026-12-31T09:20:52Z"}}

@@ -1,0 +1,1 @@
+{"complete":true,"counts":{"events":45,"records":2487,"skipped":2442,"unparsed":0,"untrusted":0},"limit":20000,"limits":{"deferFailMinimum":5,"deferFailPercent":0,"domainHourlyLimit":0},"lineLimitReached":false,"observedAt":"2027-01-01T07:36:44.000Z","omitted":0,"rows":[],"state":"read","view":"history","window":{"since":"2026-12-25T07:45:08Z","until":"2027-01-01T07:36:44.000Z"}}

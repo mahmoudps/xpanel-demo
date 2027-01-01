@@ -1,1 +1,0 @@
-import{t}from"./react-vendor-BKBwetz-.js";var e=t();function n({split:t=`6:6`,peers:n=!1,children:r}){return e.jsx(`div`,{className:`ds-columns`,"data-split":n?void 0:t,"data-peers":n||void 0,children:r})}function r({children:t}){return e.jsx(`div`,{className:`ds-column`,children:t})}export{n,r as t};

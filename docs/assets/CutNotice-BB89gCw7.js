@@ -1,1 +1,0 @@
-import{g as e,w as n}from"./CodeBlock-B39mu4fX.js";import{t}from"./StatusBadge-CPG3ffDR.js";import{t as r}from"./react-vendor-BKBwetz-.js";var i=r();function a({shown:r}){let{locale:a,t:o}=e();return i.jsx(t,{tone:`warn`,label:r===void 0?o(`table.olderLinesNotRead`):o(`table.onlyFirstShown`,{count:n(r,a)})})}export{a as t};

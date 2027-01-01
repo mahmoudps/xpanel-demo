@@ -1,1 +1,0 @@
-{"clientMaxBodyMb":128,"domains":[{"domain":"olive-bakery.example","modsecurity":true},{"domain":"olive-catering.example","modsecurity":true},{"domain":"shop.olive-bakery.example","modsecurity":true}],"live":null,"revision":"46009e51a0798f7f6b0d65ea0b953b0f74a5365c4e98cc37644cfcb68b2f3fae","server":null}

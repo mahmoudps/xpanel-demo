@@ -1,0 +1,1 @@
+import{n}from"./Dialog-DxQevnEw.js";import{t}from"./react-vendor-BSf0WW2C.js";var e=t();function r(t){return e.jsx(n,{...t,drawer:!0})}export{r as t};

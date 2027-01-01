@@ -1,1 +1,0 @@
-import{d as e,f as t}from"./CodeBlock-B39mu4fX.js";import{n}from"./state-labels--L2hh5l8.js";await e(`containerReasons`);function r(e){return e===`podman`?`Podman`:e===`docker`?`Docker`:e}function i(e,i,a=`podman`){if(i)return t(e,`containerReasons.${i}`,{engine:r(a)})??n(e,i)}export{i as n,r as t};

@@ -1,0 +1,1 @@
+import{D as e,l as t}from"./Button-DqndXEVs.js";await t(`mailboxTools`);function n(t,n){return t instanceof e||t instanceof Error?t.message:n}export{n as t};
